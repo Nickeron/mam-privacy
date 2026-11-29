@@ -28,7 +28,7 @@
 <body>
 
 <h1>Privacy Policy — <em>Mommy a Monster!</em></h1>
-<p class="meta">Version 2.0 &middot; Effective 22 May 2026 &middot; Last updated 25 November 2026</p>
+<p class="meta">Version 2.1 &middot; Effective 22 May 2026 &middot; Last updated 29 November 2026</p>
 
 <div class="controller">
 <h2 style="margin-top:0;border:0;padding:0">Who we are</h2>
@@ -41,7 +41,8 @@ implementation.</p>
 
 <h2>1. Scope and Audience</h2>
 <p>This policy describes how the app collects, uses, and stores information when you play
-<em>Mommy a Monster!</em> on Android.</p>
+<em>Mommy a Monster!</em> on Android and on iPhone and iPad. Section 2.9 says what is different on
+iPhone and iPad.</p>
 <p>The app's social features (friends, Quick-Chat, groups, gifts, invite codes and the weekly
 league) are optional. They open only after you choose to join them, and only for players who
 confirm they are 13 or older. This policy covers them in section 2.7.</p>
@@ -230,6 +231,47 @@ age range, and never sends it anywhere.</p>
 <p>If you join the social features, we ask again whether you are 13 or older. That answer is
 stored on our server; see section 2.7.2.</p>
 
+<h3>2.9 Using the game on iPhone and iPad</h3>
+<p>On iPhone and iPad the app works as this policy describes, with these differences.</p>
+<ul>
+  <li><strong>No Google Play Games and no Game Center.</strong> The app does not use Google Play
+  Games on iPhone and iPad, so section 2.1 does not apply and you cannot link the game to Google
+  Play Games there. The app does not sign you in to Game Center either.</li>
+  <li><strong>No social features.</strong> The iPhone and iPad app does not contain the social
+  features. Section 2.7 does not apply, and neither do the parts of sections 2.5 and 2.8 about
+  the social features.</li>
+  <li><strong>No age range from the app store.</strong> The app does not ask Google Play or Apple
+  for your age range. The age questions at first launch work as section 2.8 describes.</li>
+  <li><strong>Purchases.</strong> Payment is processed by Apple through the App Store. We never
+  receive your payment card details, billing address, or your Apple Account name or email. To
+  confirm a purchase is genuine before granting the item, the app sends Apple's signed record of
+  the purchase to a Firebase Cloud Function we operate. That function checks Apple's signature and
+  stores a minimal validation record in Google's Cloud Firestore: the Apple transaction ID and, if
+  Apple gives one, the original transaction ID, the product identifier, whether it was a real or a
+  test (sandbox) purchase, your pseudonymous Firebase user ID and a validation timestamp. It does
+  not store Apple's signed record. This record exists to stop a purchase from being granted more
+  than once; we keep and delete it like the purchase-validation records in sections 5 and 6. If
+  the check fails, our Google Cloud server logs can also hold the Apple transaction ID. Your
+  currency wallet works as section 2.4 describes.</li>
+  <li><strong>Device data.</strong> Where sections 2.5 and 2.6 name the Android OS version, the
+  app reports your iOS or iPadOS version instead, with your device model. There is no Android ID
+  on iPhone and iPad. The hashed device-binding value in section 2.5 is derived instead from the
+  identifier iOS gives our app on your device (identifierForVendor). It stays on your device and
+  is never sent to us or to anyone else.</li>
+  <li><strong>No tracking.</strong> The app never asks for permission to track you, so iOS does
+  not give it your advertising identifier (IDFA). Analytics runs with its advertising settings
+  switched off.</li>
+  <li><strong>Storage on your device.</strong> The game state in section 2.3 is kept in the app's
+  preferences (iOS user defaults) and in a private save file in the app's own folder, which other
+  apps cannot read. Uninstalling the app deletes both. If you back up your iPhone or iPad to
+  iCloud or to a computer, that backup includes them; your backup settings decide how long it is
+  kept.</li>
+  <li><strong>Deleting your account.</strong> Delete Account is in the iPhone and iPad app too:
+  open Settings, tap Privacy &amp; Account, then tap Delete Account. The Google Play Games route on
+  our <a href="./delete.html">account &amp; data deletion page</a> does not work on iPhone and
+  iPad.</li>
+</ul>
+
 <h2>3. Legal Basis for Processing</h2>
 <table>
 <tr><th>Processing activity</th><th>Legal basis (GDPR Art. 6)</th></tr>
@@ -266,6 +308,7 @@ Google's data processing terms, and Cloudflare's by Cloudflare's Data Processing
 <tr><td>Google LLC (BigQuery)</td><td>Analytics warehouse: daily export of the consented analytics events</td><td>European Union</td><td>Stored in the EU; no third-country transfer for the stored copies</td></tr>
 <tr><td>Google LLC (Firebase Crashlytics)</td><td>Consent-gated crash and stability reporting</td><td>United States</td><td>EU&ndash;US Data Privacy Framework</td></tr>
 <tr><td>Google LLC (Google Play Billing)</td><td>In-app purchase processing</td><td>United States</td><td>EU&ndash;US Data Privacy Framework</td></tr>
+<tr><td>Apple (App Store payments)</td><td>In-app purchase processing on iPhone and iPad</td><td>Ireland (Apple Distribution International Ltd) and the United States (Apple Inc.)</td><td>EU Standard Contractual Clauses, as Apple's privacy policy says</td></tr>
 <tr><td>Cloudflare, Inc. (content delivery)</td><td>Delivering game content downloads. Your IP address reaches Cloudflare with each download.</td><td>Cloudflare's global network; logs may be stored outside the EU</td><td>EU&ndash;US Data Privacy Framework; the EU Standard Contractual Clauses in Cloudflare's Data Processing Addendum if that certification lapses</td></tr>
 <tr><td>Cloudflare, Inc. (Cloudflare Workers and D1)</td><td>Cloud save, purchase validation, your currency balances, promo-code redemption and account deletion; the social features in section 2.7. Your IP address reaches Cloudflare with each request.</td><td>Database: European Union (D1, EU jurisdiction). Requests are handled on Cloudflare's global network, which can be outside the EU. Logs may be stored outside the EU</td><td>EU&ndash;US Data Privacy Framework; the EU Standard Contractual Clauses in Cloudflare's Data Processing Addendum if that certification lapses</td></tr>
 </table>
