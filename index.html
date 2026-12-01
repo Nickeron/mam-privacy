@@ -86,7 +86,8 @@ relative counter used for save-conflict resolution), quest and reward-pass state
 progress and unlocks, lifetime gameplay statistics, cosmetic items owned and equipped, and
 one-time purchase entitlement flags. This data is held on your device and, as described in
 Section 2.2, backed up to our Cloudflare D1 database keyed to your anonymous Firebase identifier.
-It is not shared with any third party other than Cloudflare as the cloud-save processor.</p>
+It is not shared with any third party other than Cloudflare as the cloud-save processor and, until
+we delete the old copies, Google (Section 4).</p>
 
 <h3>2.4 In-app purchases</h3>
 <p>When you make a real-money purchase, payment is processed entirely by Google Play
@@ -382,8 +383,8 @@ you, we ask at once.</p>
 <h2>7. Security</h2>
 <p>The personal data we hold on servers we operate includes your game-progress cloud save (Section
 2.2), your currency wallet, your social records (section 2.7), and the minimal purchase-validation
-and promo-redemption records described in Section 2.4. It is stored in Cloudflare's D1 database
-(Section 4). Access rules restrict your
+and promo-redemption records described in Section 2.4. It is stored in Cloudflare's D1 database,
+apart from the copies and the note that Section 4 says Google still holds. Access rules restrict your
 cloud save so it can be read or written only by the anonymous Firebase account that owns it.
 Clients have no direct access to the purchase-validation and promo-redemption records; only
 server code we control writes them. Game progress is also stored on your device (under Android's
