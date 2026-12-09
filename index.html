@@ -28,7 +28,7 @@
 <body>
 
 <h1>Privacy Policy — <em>Mommy a Monster!</em></h1>
-<p class="meta">Version 2.4 &middot; Effective 22 May 2026 &middot; Last updated 6 December 2026</p>
+<p class="meta">Version 2.4 &middot; Effective 22 May 2026 &middot; Last updated 9 December 2026</p>
 
 <div class="controller">
 <h2 style="margin-top:0;border:0;padding:0">Who we are</h2>
@@ -77,6 +77,10 @@ our Cloudflare D1 database, in a record keyed to your anonymous Firebase UID. Ac
 restricted so each record can be read or written only by the anonymous account that owns it.
 Your local on-device save is always authoritative; the cloud copy is an additive backup used to
 restore progress and sync across devices. Cloudflare acts as a data processor on our behalf.</p>
+<p>Each time it starts, the app also fetches its settings from Firebase Remote Config, under a
+random installation ID that Firebase creates for the install, and asks Firebase App Check to
+confirm that it is a genuine copy of the app (through Google Play Integrity on Android and Apple's
+DeviceCheck on iPhone and iPad). Both happen whatever you chose for analytics.</p>
 
 <h3>2.3 Game progress stored locally</h3>
 <p>The following game state is stored on your device (in Android app storage and a private save
@@ -234,9 +238,15 @@ stored on our server; see section 2.7.2.</p>
 <h3>2.9 Using the game on iPhone and iPad</h3>
 <p>On iPhone and iPad the app works as this policy describes, with these differences.</p>
 <ul>
-  <li><strong>No Google Play Games and no Game Center.</strong> The app does not use Google Play
+  <li><strong>Game Center instead of Google Play Games.</strong> The app does not use Google Play
   Games on iPhone and iPad, so section 2.1 does not apply and you cannot link the game to Google
-  Play Games there. The app does not sign you in to Game Center either.</li>
+  Play Games there. Instead, after the first-launch questions, the app asks Apple's Game Center to
+  sign you in. If you are signed in to Game Center, the app sends Apple your progress on the
+  game's achievements and your score for the leaderboard, and Apple shows them under your Game
+  Center name. The app does not send your Game Center name or player ID to us. Game Center is
+  optional: if you are not signed in, or you turn Game Center off in your device's Settings, you
+  can still play; the achievements and the leaderboard in Game Center simply are not
+  available.</li>
   <li><strong>No social features.</strong> The iPhone and iPad app does not contain the social
   features. Section 2.7 does not apply, and neither do the parts of sections 2.5 and 2.8 about
   the social features.</li>
@@ -252,9 +262,13 @@ stored on our server; see section 2.7.2.</p>
   a minimal validation record in our Cloudflare D1 database: the Apple transaction ID (for an item
   you can buy only once, the original transaction ID instead), the product identifier, whether it
   was a real or a test (sandbox) purchase, your pseudonymous Firebase user ID and a validation
-  timestamp. It does not store Apple's signed record. This record exists to stop a purchase from
-  being granted more than once; we keep and delete it like the purchase-validation records in
-  sections 5 and 6. If we refuse the purchase, our Cloudflare server logs can hold a coded form of
+  timestamp. It does not store Apple's signed record. With each purchase the app also gives Apple a
+  coded form of your pseudonymous Firebase user ID, which Apple returns inside its signed record,
+  so our server can check that the purchase belongs to your account. If Apple tells our server
+  that a purchase was refunded or revoked, we take back the currency it granted and record when
+  we did so; if Apple reverses the refund, we give it back. This record exists to stop a purchase from
+  being granted more than once and to take back a refunded purchase; we keep and delete it like
+  the purchase-validation records in sections 5 and 6. If we refuse the purchase, our Cloudflare server logs can hold a coded form of
   the Apple transaction ID, never the ID itself. Your currency wallet works as section 2.4
   describes.</li>
   <li><strong>Device data.</strong> Where sections 2.5 and 2.6 name the Android OS version, the
@@ -282,6 +296,8 @@ stored on our server; see section 2.7.2.</p>
 <tr><td>Local game progress storage</td><td>6(1)(b) — performance of a contract (saving your progress).</td></tr>
 <tr><td>GPGS leaderboard and achievements</td><td>6(1)(b) — performance of a contract (features you opt into).</td></tr>
 <tr><td>Firebase anonymous identity + cloud save</td><td>6(1)(b) — performance of a contract (cloud backup and cross-device restore).</td></tr>
+<tr><td>App settings and the genuine-app check (Firebase Remote Config, Firebase App Check)</td><td>6(1)(f) — our legitimate interest in running the app and in keeping forged requests away from our servers.</td></tr>
+<tr><td>Game Center achievements and leaderboard (iPhone and iPad)</td><td>6(1)(b) — performance of a contract (features of the game you use while signed in to Game Center).</td></tr>
 <tr><td>Consent-gated analytics</td><td>6(1)(a) — your freely given, specific, informed, unambiguous consent.</td></tr>
 <tr><td>Consent-gated crash reporting</td><td>6(1)(a) — your freely given, specific, informed, unambiguous consent.</td></tr>
 <tr><td>Processing of purchase receipts</td><td>6(1)(b) — performance of a contract (fulfilling a purchase you initiated).</td></tr>
@@ -306,10 +322,12 @@ Google's data processing terms, and Cloudflare's by Cloudflare's Data Processing
 <tr><th>Processor</th><th>Purpose</th><th>Location</th><th>Transfer mechanism</th></tr>
 <tr><td>Google LLC (Google Play Games Services)</td><td>Leaderboard, achievements, anonymous player identity</td><td>United States</td><td>EU&ndash;US Data Privacy Framework</td></tr>
 <tr><td>Google LLC (Firebase Authentication)</td><td>Anonymous pseudonymous account identity (UID); identifying your account in the social features</td><td>United States</td><td>EU&ndash;US Data Privacy Framework</td></tr>
+<tr><td>Google LLC (Firebase Remote Config, Firebase Installations, Firebase App Check)</td><td>Fetching the app's settings at each start under a random installation ID, and confirming the app is a genuine copy (Google Play Integrity on Android, Apple's DeviceCheck on iPhone and iPad)</td><td>United States</td><td>EU&ndash;US Data Privacy Framework</td></tr>
 <tr><td>Google LLC (Firebase Analytics)</td><td>Consent-gated gameplay analytics</td><td>United States</td><td>EU&ndash;US Data Privacy Framework</td></tr>
 <tr><td>Google LLC (BigQuery)</td><td>Analytics warehouse: daily export of the consented analytics events</td><td>European Union</td><td>Stored in the EU; no third-country transfer for the stored copies</td></tr>
 <tr><td>Google LLC (Firebase Crashlytics)</td><td>Consent-gated crash and stability reporting</td><td>United States</td><td>EU&ndash;US Data Privacy Framework</td></tr>
 <tr><td>Google LLC (Google Play Billing)</td><td>In-app purchase processing</td><td>United States</td><td>EU&ndash;US Data Privacy Framework</td></tr>
+<tr><td>Apple (Game Center)</td><td>Achievements and the leaderboard on iPhone and iPad, under your Game Center account</td><td>Ireland (Apple Distribution International Ltd) and the United States (Apple Inc.)</td><td>EU Standard Contractual Clauses, as Apple's privacy policy says</td></tr>
 <tr><td>Apple (App Store payments)</td><td>In-app purchase processing on iPhone and iPad</td><td>Ireland (Apple Distribution International Ltd) and the United States (Apple Inc.)</td><td>EU Standard Contractual Clauses, as Apple's privacy policy says</td></tr>
 <tr><td>Cloudflare, Inc. (content delivery)</td><td>Delivering game content downloads. Your IP address reaches Cloudflare with each download.</td><td>Cloudflare's global network; logs may be stored outside the EU</td><td>EU&ndash;US Data Privacy Framework; the EU Standard Contractual Clauses in Cloudflare's Data Processing Addendum if that certification lapses</td></tr>
 <tr><td>Cloudflare, Inc. (Cloudflare Workers and D1)</td><td>Cloud save, purchase validation, your currency balances, promo-code redemption and account deletion; the social features in section 2.7. Your IP address reaches Cloudflare with each request.</td><td>Database: European Union (D1, EU jurisdiction). Requests are handled on Cloudflare's global network, which can be outside the EU. Logs may be stored outside the EU</td><td>EU&ndash;US Data Privacy Framework; the EU Standard Contractual Clauses in Cloudflare's Data Processing Addendum if that certification lapses</td></tr>
@@ -331,6 +349,7 @@ Cloudflare, Inc. are certified under it.</p>
 <tr><td>Firebase anonymous UID + cloud save</td><td>Until you request deletion from us. Persists while the install exists so progress can be restored.</td></tr>
 <tr><td>Firebase Analytics event data</td><td>14 months in Google Analytics (user-level event data). Copies exported daily to our BigQuery warehouse (EU): up to 24 months, then deleted automatically.</td></tr>
 <tr><td>Firebase Crashlytics crash reports</td><td>90 days (Firebase default), then deleted.</td></tr>
+<tr><td>Game Center achievements and leaderboard score (iPhone and iPad)</td><td>Held by Apple in your Game Center account, under Apple's privacy policy. We hold no copy.</td></tr>
 <tr><td>Leaderboard score</td><td>Until the leaderboard is deleted or you request deletion from us.</td></tr>
 <tr><td>Purchase-validation records</td><td>Retained until you request deletion (see Section 6); a fixed retention window is under review. Holds the purchase token, your pseudonymous Firebase user ID, the product identifier, the Google Play order ID, a validation timestamp and, if Google Play reports the purchase refunded or cancelled, when we reversed it. It holds no payment or contact data.</td></tr>
 <tr><td>Promo-code redemption records</td><td>Retained until you request deletion (see Section 6). Records that your pseudonymous Firebase user ID claimed a given code, to prevent double-claims. We also count your code attempts each day, to stop code guessing. Each count is deleted about 90 days after your last attempt that day.</td></tr>
